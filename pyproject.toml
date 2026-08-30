@@ -1,0 +1,14 @@
+[project]
+name = "qr-code-generator"
+version = "0.1.0"
+description = "CLI Application for generating QR Code Images"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "qrcode[pil]>=8.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
