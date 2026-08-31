@@ -75,6 +75,21 @@ qr-code-generator/
 - **qrcode[pil]** - QR code generation with Pillow support
 - **pytest** - Testing framework (dev dependency)
 
+## Pre-commit Hooks
+
+Install pre-commit for code quality:
+
+```bash
+# Install pre-commit
+uv add --dev pre-commit
+
+# Install the git hooks
+uv run pre-commit install
+
+# Run manually on all files
+uv run pre-commit run --all-files
+```
+
 ## Python Version
 
 Requires Python 3.12 or higher.
