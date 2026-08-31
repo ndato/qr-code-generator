@@ -1,0 +1,4 @@
+fileignoreconfig:
+  - filename: uv.lock
+    checksum: ef545d7b8c1a63011bf073f634d3492c25d534a193bd136e1b99c96cd370d71f
+version: ""

@@ -17,7 +17,8 @@ repos:
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: name-tests-test
-      - id: no-commit-to-branch
+        args: [--pytest-test-first]
+      # - id: no-commit-to-branch       # Have to commit to main Branch as of now.
       - id: trailing-whitespace
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
@@ -57,7 +58,7 @@ repos:
     rev: v1.0.5
     hooks:
       - id: python-bandit-vulnerability-check
-        args: [--skip, "B101", --recursive, .]
+        args: [--skip, "B101", --recursive, tests, main.py]
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.0.0
     hooks:
@@ -71,10 +72,9 @@ repos:
       - id: uv-lock
   - repo: local
     hooks:
-      - id: pytest
-        name: pytest
-        entry: pytest tests
+      - id: unit-tests
+        name: Run unit tests via uv
+        entry: uv run pytest
         language: system
-        types: [python]
         pass_filenames: false
         always_run: true

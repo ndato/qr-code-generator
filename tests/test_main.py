@@ -1,6 +1,7 @@
-import pytest
-import sys
 import os
+import sys
+
+import pytest
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -49,7 +50,18 @@ class TestQRCodeGenerator:
 
     def test_custom_colors(self, tmp_path):
         output = tmp_path / "test_colors.png"
-        sys.argv = ["main.py", "A", "-o", str(output), "--fill-color", "red", "--back-color", "blue", "--border", "2"]
+        sys.argv = [
+            "main.py",
+            "A",
+            "-o",
+            str(output),
+            "--fill-color",
+            "red",
+            "--back-color",
+            "blue",
+            "--border",
+            "2",
+        ]
         main()
         assert output.exists()
         img = Image.open(output).convert("RGBA")

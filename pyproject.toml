@@ -5,6 +5,7 @@ description = "CLI Application for generating QR Code Images"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "pre-commit>=4.6.2",
     "qrcode[pil]>=8.2",
 ]
 

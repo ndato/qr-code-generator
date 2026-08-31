@@ -1,17 +1,45 @@
 import argparse
+
 import qrcode
 
 
 def main():
     parser = argparse.ArgumentParser(description="Generate QR codes")
     parser.add_argument("data", help="Data to encode (URL, text, etc.)")
-    parser.add_argument("-o", "--output", default="qrcode.png", help="Output filename (default: qrcode.png)")
-    parser.add_argument("--version", type=int, default=1, choices=range(1, 41), help="QR version 1-40 (default: 1)")
-    parser.add_argument("--error-correction", choices=["L", "M", "Q", "H"], default="L", help="Error correction level (default: L)")
-    parser.add_argument("--box-size", type=int, default=10, help="Size of each box in pixels (default: 10)")
-    parser.add_argument("--border", type=int, default=4, help="Border thickness in boxes (default: 4)")
-    parser.add_argument("--fill-color", default="black", help="Fill color (default: black)")
-    parser.add_argument("--back-color", default="white", help="Background color (default: white)")
+    parser.add_argument(
+        "-o",
+        "--output",
+        default="qrcode.png",
+        help="Output filename (default: qrcode.png)",
+    )
+    parser.add_argument(
+        "--version",
+        type=int,
+        default=1,
+        choices=range(1, 41),
+        help="QR version 1-40 (default: 1)",
+    )
+    parser.add_argument(
+        "--error-correction",
+        choices=["L", "M", "Q", "H"],
+        default="L",
+        help="Error correction level (default: L)",
+    )
+    parser.add_argument(
+        "--box-size",
+        type=int,
+        default=10,
+        help="Size of each box in pixels (default: 10)",
+    )
+    parser.add_argument(
+        "--border", type=int, default=4, help="Border thickness in boxes (default: 4)"
+    )
+    parser.add_argument(
+        "--fill-color", default="black", help="Fill color (default: black)"
+    )
+    parser.add_argument(
+        "--back-color", default="white", help="Background color (default: white)"
+    )
 
     args = parser.parse_args()
 
